@@ -2,6 +2,8 @@
 
 a party game for your phone. your table is looking after a chocolate bar, but one of you is secretly melting it 🔥
 
+**play it here: [who-melted-it.onrender.com](https://who-melted-it.onrender.com)** (give it a minute if it's been asleep)
+
 ![the big screen with the QR code](docs/bigscreen.png)
 
 ## how to play
