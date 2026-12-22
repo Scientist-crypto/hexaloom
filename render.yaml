@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: who-melted-it
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: web
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: HOST_KEY
+        generateValue: true

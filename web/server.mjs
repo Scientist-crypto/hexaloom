@@ -87,7 +87,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   startServer({
     port: Number(process.env.PORT) || 8080,
     key: process.env.HOST_KEY || undefined,
-    publicUrl: process.env.PUBLIC_URL?.replace(/\/$/, '') || undefined,
+    publicUrl: (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL)?.replace(/\/$/, '') || undefined,
     dev: process.argv.includes('--dev'),
   }).catch((err) => {
     console.error(err.code === 'EADDRINUSE' ? 'That port is busy. Try PORT=8081 npm start' : err);

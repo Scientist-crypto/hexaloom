@@ -46,6 +46,12 @@ The bottom of the page says whether the chip or the laptop is deciding. If the c
 
 It is one Node process with everything in memory, so it can sit on any Node host that allows WebSockets. Run one copy only. Restarting it ends the game and everyone joins again.
 
+### On Render
+
+`render.yaml` in the top folder sets it up on [Render](https://render.com)'s free plan: choose **New > Blueprint** and pick this repo. When it's live, the host page link is in the service's logs.
+
+The free plan falls asleep after 15 minutes with nobody connected and takes about a minute to wake, so open the host page early and leave it open. Render can also restart it at any time, which ends the game.
+
 ## Trying it alone
 
 ```bash
