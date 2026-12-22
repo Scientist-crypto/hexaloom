@@ -4,7 +4,7 @@
 
 A party game played on phones. Each table shares a chocolate bar; one player is secretly melting it.
 Players scan a QR code: no app, no account. The host has one laptop, with an ESP32 plugged in by USB.
-Nobody touches the chip. It secretly picks the Melters and gives the verdict.
+Players never touch the chip. It secretly picks the Melters and gives the verdict.
 
 ## Parts
 
@@ -45,6 +45,8 @@ Each side ignores lines that are not valid JSON or that it does not recognise. L
 - `accused` is the seat voted out at each table; -1 means nobody.
 - `pick` is answered within 500 ms.
 - `verdict`: the onboard LED blinks faster and faster for 4 seconds, then the reply is sent.
+- `{"e":"button"}` is sent once each time BOOT is pressed. The host page treats it as a press of its
+  big button: show the rules, start, move on, play again. It ignores a second press within 0.8 seconds.
 - The ESP32 also sends `hello` once when it starts.
 
 Fallback: if there is no reply to `pick` within 1.5 seconds or `verdict` within 6 seconds, or the chip is absent,

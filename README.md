@@ -22,6 +22,8 @@ you need at least 5 people. big groups get split into tables, each with their ow
 
 there's an ESP32 plugged into the laptop. it picks who the melters are, so even the host doesn't know. after the vote its light blinks faster and faster, then every phone finds out at the same time.
 
+its BOOT button also runs the show. press it once to put the rules on the big screen while you explain, press it again to start.
+
 no ESP32? the game still works, the laptop picks instead.
 
 ```text

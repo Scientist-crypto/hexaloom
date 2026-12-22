@@ -233,6 +233,25 @@ void test_led_follows_the_game() {
   TEST_ASSERT_FALSE(k.ledOn(21000));
 }
 
+void test_button_presses_count_once() {
+  Button b;
+  auto hold = [&](bool down, uint32_t from, uint32_t to) {
+    int presses = 0;
+    for (uint32_t t = from; t < to; ++t) presses += b.pressed(down, t);
+    return presses;
+  };
+  TEST_ASSERT_EQUAL(0, hold(true, 0, 500));  // held while plugging in
+  TEST_ASSERT_EQUAL(0, hold(false, 500, 1000));
+  TEST_ASSERT_EQUAL(0, hold(true, 1000, 1010));  // too short to be a finger
+  TEST_ASSERT_EQUAL(0, hold(false, 1010, 1200));
+  for (uint32_t t = 1200; t < 1220; ++t) TEST_ASSERT_FALSE(b.pressed(t % 2, t));  // bouncing
+  TEST_ASSERT_EQUAL(1, hold(true, 1220, 5000));
+  TEST_ASSERT_EQUAL(0, hold(false, 5000, 5100));
+  TEST_ASSERT_EQUAL(1, hold(true, 5100, 5200));
+  char out[kMaxReply];
+  SAME("{\"e\":\"button\"}", std::string(out, buttonLine(out)));
+}
+
 int main() {
   UNITY_BEGIN();
   RUN_TEST(test_hello);
@@ -248,5 +267,6 @@ int main() {
   RUN_TEST(test_line_reader);
   RUN_TEST(test_suspense_blinks_faster_and_faster);
   RUN_TEST(test_led_follows_the_game);
+  RUN_TEST(test_button_presses_count_once);
   return UNITY_END();
 }

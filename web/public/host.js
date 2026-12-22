@@ -10,7 +10,9 @@ const byId = (id) => document.getElementById(id);
 const stage = byId('stage');
 const side = byId('side');
 const nextButton = byId('go');
+const rulesButton = byId('how');
 const MIN_PLAYERS = 5;
+const DOUBLE_PRESS = 800;
 
 const bar = makeBar(byId('choc'));
 const countdown = makeCountdown();
@@ -54,7 +56,10 @@ byId('lock').onsubmit = (event) => {
 
 let chipConnected = false;
 const chip = makeChip({
-  onLine: (line) => connection.send({ t: 'line', line }),
+  onLine: (line) => {
+    if (line.e === 'button') pressedOnBoard();
+    else connection.send({ t: 'line', line });
+  },
   onState: (connected) => {
     chipConnected = connected;
     connection.send({ t: 'chip', on: connected });
@@ -68,6 +73,14 @@ function showChip() {
 }
 byId('link').onclick = () => chip.choose();
 showChip();
+
+/** BOOT on the board does whatever the big button would do. A double press counts once. */
+let lastPress = -Infinity;
+function pressedOnBoard() {
+  if (performance.now() - lastPress < DOUBLE_PRESS) return;
+  lastPress = performance.now();
+  if (!byId('board').hidden && !nextButton.hidden) nextButton.click();
+}
 
 /* The left side is the show */
 
@@ -95,6 +108,22 @@ function showPoster() {
   });
 }
 
+function showRules() {
+  setStage(
+    'mint',
+    element('h1', {}, 'How it works'),
+    element(
+      'ol.explain',
+      {},
+      element('li', {}, 'Your phone tells you if you’re the Melter. Show no one.'),
+      element('li', {}, 'Each round a few of you get the chocolate. Press COOL or MELT. Only the Melter can melt it.'),
+      element('li', {}, 'You’ll see if it melted, but not who did it.'),
+      element('li', {}, 'After four rounds, argue. Then vote.'),
+      element('li', {}, 'Catch the Melter and you win.'),
+    ),
+  );
+}
+
 function showVerdict(tables, afterSuspense) {
   const melted = tables.filter((table) => table.melterWins).length;
   let text = melted ? 'It melted.' : 'Still solid.';
@@ -111,7 +140,7 @@ function showStage(view, previous) {
   if (view.phase !== 'suspense' && view.phase !== 'verdict') bar.hang(null);
   switch (view.phase) {
     case 'lobby':
-      return showPoster();
+      return explaining ? showRules() : showPoster();
     case 'seat':
       return announce('tomato', view.tables.length > 1 ? 'Find your table.' : 'Sit together.');
     case 'role':
@@ -153,13 +182,37 @@ function showTableFacts(view) {
   if (view.waiting) side.append(element('p.people', {}, `${people} waiting for the next game`));
 }
 
+/* The rules stay up for as long as the host is talking. The game waits. */
+
+let explaining = false;
+let explained = false; // once is enough, so later games go straight to Start
+
+function explain(on) {
+  explaining = on;
+  explained = true;
+  showStage(current, current);
+  showControls(current);
+}
+rulesButton.onclick = () => explain(!explaining);
+
 function nextStep(view) {
   if (view.phase === 'seat') return { action: 'skip', label: 'All sat down' };
   if (view.phase === 'argue') return { action: 'skip', label: 'Vote now' };
   if (view.phase === 'verdict') return { action: 'again', label: 'Play again' };
   if (view.phase !== 'lobby') return { label: '' };
+  if (view.count >= MIN_PLAYERS && !explained) return { action: 'explain', label: 'How it works' };
   if (view.count >= MIN_PLAYERS) return { action: 'start', label: 'Start' };
   return { label: view.count ? `${MIN_PLAYERS - view.count} more to start` : 'Needs five players' };
+}
+
+function showControls(view) {
+  const { action, label } = nextStep(view);
+  nextButton.hidden = !label;
+  nextButton.disabled = !action;
+  nextButton.textContent = label;
+  nextButton.onclick = () => (action === 'explain' ? explain(true) : connection.send({ t: action }));
+  rulesButton.hidden = view.phase !== 'lobby' || action === 'explain';
+  rulesButton.textContent = explaining ? 'Hide the rules' : 'Show the rules';
 }
 
 let current = null;
@@ -168,6 +221,7 @@ let signature = '';
 function show(view) {
   const previous = current;
   current = view;
+  if (view.phase !== 'lobby') explaining = false;
   countdown.set(view.left);
   const next = JSON.stringify({ ...view, left: 0 });
   if (next !== signature) {
@@ -177,12 +231,7 @@ function show(view) {
     if (view.phase === 'lobby') showLobbyFacts(view);
     else showTableFacts(view);
     side.classList.toggle('later', view.phase === 'verdict'); // the names wait for the chocolate
-
-    const { action, label } = nextStep(view);
-    nextButton.hidden = !label;
-    nextButton.disabled = !action;
-    nextButton.textContent = label;
-    nextButton.onclick = () => connection.send({ t: action });
+    showControls(view);
   }
   countdown.update();
 }

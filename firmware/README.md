@@ -47,6 +47,9 @@ The reply has two random seats, such as `{"e":"pick","id":1,"seats":[3,0]}`. Now
 
 The LED speeds up for 4 seconds, then the verdict arrives. Press Ctrl+C before opening the host page.
 
+Press BOOT and you should see `{"e":"button"}`. If your board uses another pin, change `BUTTON_PIN` in
+`esp32/platformio.ini`.
+
 To run the tests that need no board:
 
 ```bash

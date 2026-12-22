@@ -152,6 +152,22 @@ bool Keeper::ledOn(uint32_t nowMs) const {
   }
 }
 
+bool Button::pressed(bool down, uint32_t nowMs) {
+  if (down != raw_) {
+    raw_ = down;
+    changedMs_ = nowMs;
+  }
+  if (raw_ == steady_ || nowMs - changedMs_ < kDebounceMs) return false;
+  steady_ = raw_;
+  return steady_;
+}
+
+size_t buttonLine(char* out) {
+  constexpr char kButton[] = "{\"e\":\"button\"}";
+  memcpy(out, kButton, sizeof(kButton));
+  return sizeof(kButton) - 1;
+}
+
 bool restingLed(uint32_t ms) { return ms % 3000 < 120; }  // a short wink every 3 seconds
 
 bool suspenseLed(uint32_t ms) {

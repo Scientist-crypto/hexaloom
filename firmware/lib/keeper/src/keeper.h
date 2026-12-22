@@ -9,6 +9,7 @@ constexpr size_t kMaxLine = 512;       // longest line accepted, not counting th
 constexpr size_t kMaxReply = 256;      // the longest reply (20 tables) is about 160 bytes
 constexpr int kMaxTables = 20;
 constexpr int kMaxPlayers = 100;       // per table; the game uses 5 to 9
+constexpr uint32_t kDebounceMs = 30;
 constexpr uint32_t kVerdictMs = 4000;  // suspense before the verdict is sent
 
 using RandomSource = uint32_t (*)();
@@ -61,6 +62,19 @@ class Keeper {
   bool guilty_[kMaxTables] = {};
   int accusedTables_ = 0;
 };
+
+// Turns a bouncy button into single presses. One held down at start-up counts only after it is let go.
+class Button {
+ public:
+  bool pressed(bool down, uint32_t nowMs);  // call often; true once per press
+
+ private:
+  bool raw_ = true;
+  bool steady_ = true;
+  uint32_t changedMs_ = 0;
+};
+
+size_t buttonLine(char* out);
 
 // The LED's light at a moment in each pattern.
 bool restingLed(uint32_t ms);

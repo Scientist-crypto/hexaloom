@@ -43,6 +43,9 @@ function fakePort() {
       });
     },
     async close() {},
+    button() {
+      reply({ e: 'button' }, 0);
+    },
     unplug() {
       incoming.close();
     },
@@ -65,4 +68,5 @@ export default function addButtons({ box, send, chip }) {
       chip.open(port);
     }
   });
+  button('Press BOOT', () => port?.button());
 }

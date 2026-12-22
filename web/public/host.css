@@ -40,6 +40,15 @@
 #stage h1 {
   max-width: 9em;
 }
+.explain {
+  margin-top: 0.9em;
+  padding-left: 1.3em;
+  font-size: min(2.35vw, 4.3vh);
+  line-height: 1.2;
+}
+.explain li + li {
+  margin-top: 0.6em;
+}
 #stage .under {
   right: auto;
   bottom: var(--m);

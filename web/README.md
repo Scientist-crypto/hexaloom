@@ -19,7 +19,8 @@ It prints three things: the host page, the address for players, and the host key
 
 1. Open the **host page** link on the laptop. The key is already in it. Put this page on the big screen.
 2. Players join the same Wi-Fi as the laptop and scan the QR code, or type the address under it.
-3. Press **Start** when five or more are in.
+3. When five or more are in, press **How it works**. The rules stay up while you explain, for as long as you like.
+4. Press **Start**.
 
 A whole game takes about two and a half minutes, plus the time people need to find their table.
 
@@ -32,6 +33,7 @@ A whole game takes about two and a half minutes, plus the time people need to fi
 ## The chip
 
 Plug the ESP32 into the laptop, open the host page in desktop **Chrome** or Edge **on that laptop, through the `localhost` link**, and press **Connect the chip**. Browsers only allow USB on `localhost` or `https`.
+The **BOOT** button on the board then does the same as the big button on the page, so you can run the game from there.
 The bottom of the page says whether the chip or the laptop is deciding. If the chip is missing or stops answering, the laptop takes over and the game carries on.
 
 ## Settings

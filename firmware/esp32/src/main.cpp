@@ -21,6 +21,7 @@ uint32_t hardwareRandom() { return esp_random(); }
 
 keeper::Keeper game(hardwareRandom);
 keeper::LineReader reader;
+keeper::Button boot;
 #if TWO_PORTS
 keeper::LineReader reader0;
 #endif
@@ -69,6 +70,8 @@ void setup() {
   pinMode(LED_PIN, OUTPUT);
 #endif
 
+  pinMode(BUTTON_PIN, INPUT_PULLUP);
+
   Serial.setRxBufferSize(2048);  // buffer sizes must be set before begin
 #if TWO_PORTS
   Serial.setTxBufferSize(2048);
@@ -97,6 +100,7 @@ void loop() {
 
   char out[keeper::kMaxReply + 1];
   sendLine(out, game.tick(millis(), out));
+  if (boot.pressed(digitalRead(BUTTON_PIN) == LOW, millis())) sendLine(out, keeper::buttonLine(out));
   showLed(game.ledOn(millis()), game.dramatic());
   delay(1);
 }
