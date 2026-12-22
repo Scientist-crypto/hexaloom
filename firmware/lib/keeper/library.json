@@ -1,0 +1,7 @@
+{
+  "name": "keeper",
+  "version": "2.0.0",
+  "description": "Who Melted It? secret keeper: messages, picks, verdicts and LED timing. No Arduino or ESP code allowed here, so it can be tested on a computer.",
+  "frameworks": "*",
+  "platforms": "*"
+}

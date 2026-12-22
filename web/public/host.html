@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/host.css" />
+  <title>Who melted it? Host</title>
+  <body>
+    <div id="board" hidden>
+      <section id="stage" class="torn"></section>
+      <section id="side"></section>
+      <footer id="foot">
+        <span id="chip"></span>
+        <button id="link" type="button" hidden>Connect the chip</button>
+        <span id="dev"></span>
+        <button id="go" type="button"></button>
+      </footer>
+    </div>
+    <canvas id="choc" aria-hidden="true"></canvas>
+    <form id="lock" hidden>
+      <h1>Host key</h1>
+      <p>It’s printed where the server is running.</p>
+      <input id="key" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Host key" />
+      <p id="wrong" role="alert"></p>
+      <button>Open</button>
+    </form>
+    <div id="lost" role="status" hidden>Lost the server. Trying again.</div>
+    <script type="module" src="/host.js"></script>
+  </body>
+</html>

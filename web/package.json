@@ -1,0 +1,20 @@
+{
+  "name": "who-melted-it",
+  "version": "1.0.0",
+  "description": "A phone party game: one of you is secretly melting the chocolate.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs --dev",
+    "test": "node --test test/",
+    "crowd": "node dev/crowd.mjs"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "ws": "^8.23.4"
+  }
+}
